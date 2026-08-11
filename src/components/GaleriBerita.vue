@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { Wheat, TreePine, Users, Building2, Package, Waves, ArrowRight, Calendar, Tag } from '@lucide/vue'
+import { ArrowRight, Calendar, Tag, Image, X } from '@lucide/vue'
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { globalState } from '../stores/dataStore'
 import { useScrollReveal } from '../composables/useScrollReveal'
-import { Image, X } from '@lucide/vue'
 import type { BeritaItem } from '../types'
 
 const sectionRef = ref<HTMLElement | null>(null)
