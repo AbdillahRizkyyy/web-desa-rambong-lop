@@ -88,7 +88,11 @@ const year = new Date().getFullYear()
       <!-- Bottom bar -->
       <div class="pt-6 border-t border-g-800 flex flex-col sm:flex-row items-center justify-between gap-3">
         <p class="text-g-500 text-xs">© {{ year }} Gampong Rambong Lop · Kecamatan Madat, Kabupaten Aceh Timur</p>
-        <p class="text-g-600 text-xs">Website Resmi Pemerintah Gampong</p>
+        <div class="flex items-center gap-2 ">
+          <img src="/logo-unsam.webp" alt="Logo unsam" class="h-6 w-auto opacity-70 hover:opacity-100 transition-opacity" @error="$event.target.style.display='none'" />
+          <img src="/Logo-KKN.png" alt="Logo KKN" class="h-6 w-auto opacity-70 hover:opacity-100 transition-opacity" @error="$event.target.style.display='none'" />
+          <p class="text-g-600 text-xs font-medium">KKN UNSAM 2026 KEL. 23</p>
+        </div>
       </div>
     </div>
   </footer>
