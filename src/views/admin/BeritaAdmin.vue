@@ -74,8 +74,12 @@
             </div>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-600 mb-1">Ringkasan</label>
-            <textarea v-model="form.ringkasan" rows="3" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500 resize-none"></textarea>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Ringkasan Singkat</label>
+            <textarea v-model="form.ringkasan" rows="2" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500 resize-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Isi Berita Lengkap</label>
+            <textarea v-model="form.konten" rows="8" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
           </div>
           <div>
             <label class="block text-xs font-semibold text-gray-600 mb-1">Foto Berita</label>
@@ -107,7 +111,7 @@ const showModal = ref(false)
 const saving = ref(false)
 const editItem = ref<any>(null)
 
-const form = ref({ judul: '', kategori: 'Pemerintahan', tanggal: '', ringkasan: '', image_url: '' })
+const form = ref({ judul: '', kategori: 'Pemerintahan', tanggal: '', ringkasan: '', konten: '', image_url: '' })
 
 const fetchItems = async () => {
   loading.value = true
@@ -119,9 +123,9 @@ const fetchItems = async () => {
 const openModal = (item?: any) => {
   editItem.value = item || null
   if (item) {
-    form.value = { judul: item.judul, kategori: item.kategori, tanggal: item.tanggal, ringkasan: item.ringkasan || '', image_url: item.image_url || '' }
+    form.value = { judul: item.judul, kategori: item.kategori, tanggal: item.tanggal, ringkasan: item.ringkasan || '', konten: item.konten || '', image_url: item.image_url || '' }
   } else {
-    form.value = { judul: '', kategori: 'Pemerintahan', tanggal: new Date().toISOString().split('T')[0], ringkasan: '', image_url: '' }
+    form.value = { judul: '', kategori: 'Pemerintahan', tanggal: new Date().toISOString().split('T')[0], ringkasan: '', konten: '', image_url: '' }
   }
   showModal.value = true
 }

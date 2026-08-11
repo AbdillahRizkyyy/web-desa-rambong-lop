@@ -42,10 +42,13 @@ export interface PotensiItem {
 }
 
 export interface BeritaItem {
+  id?: string | number
   judul: string
   tanggal: string
   ringkasan: string
+  konten?: string
   kategori: string
+  image_url?: string
 }
 
 export interface APBDesItem {
@@ -59,4 +62,11 @@ export interface LembagaDesa {
   singkatan: string
   deskripsi: string
   icon: string
+}
+
+export interface GaleriItem {
+  id?: string
+  judul: string
+  image_url: string
+  created_at?: string
 }

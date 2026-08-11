@@ -10,7 +10,8 @@ export const globalState = reactive({
   program: [] as any[],
   sdgs: [] as any[],
   apbdes: [] as any[],
-  berita: [] as any[]
+  berita: [] as any[],
+  galeri: [] as any[]
 })
 
 export const isLoading = ref(true)
@@ -27,7 +28,8 @@ export const fetchAllData = async () => {
       programRes,
       sdgsRes,
       apbdesRes,
-      beritaRes
+      beritaRes,
+      galeriRes
     ] = await Promise.all([
       supabase.from('profil_desa').select('*').limit(1).single(),
       supabase.from('statistik').select('*').order('id'),
@@ -37,7 +39,8 @@ export const fetchAllData = async () => {
       supabase.from('program_rpjm').select('*, items:program_rpjm_items(*)'),
       supabase.from('sdgs_desa').select('*').order('no'),
       supabase.from('apbdes').select('*').order('id'),
-      supabase.from('berita').select('*').order('created_at', { ascending: false })
+      supabase.from('berita').select('*').order('created_at', { ascending: false }),
+      supabase.from('galeri_desa').select('*').order('created_at', { ascending: false })
     ])
 
     if (profilRes.data) globalState.profil = profilRes.data
@@ -49,6 +52,7 @@ export const fetchAllData = async () => {
     if (sdgsRes.data) globalState.sdgs = sdgsRes.data
     if (apbdesRes.data) globalState.apbdes = apbdesRes.data
     if (beritaRes.data) globalState.berita = beritaRes.data
+    if (galeriRes.data) globalState.galeri = galeriRes.data
 
   } catch (error) {
     console.error('Error fetching data from Supabase:', error)

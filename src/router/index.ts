@@ -15,6 +15,7 @@ import SDGsAdmin from '../views/admin/SDGsAdmin.vue'
 import APBDesAdmin from '../views/admin/APBDesAdmin.vue'
 import ProgramAdmin from '../views/admin/ProgramAdmin.vue'
 import PengaduanAdmin from '../views/admin/PengaduanAdmin.vue'
+import GaleriAdmin from '../views/admin/GaleriAdmin.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -45,6 +46,7 @@ const router = createRouter({
         { path: 'apbdes', name: 'admin-apbdes', component: APBDesAdmin },
         { path: 'program', name: 'admin-program', component: ProgramAdmin },
         { path: 'pengaduan', name: 'admin-pengaduan', component: PengaduanAdmin },
+        { path: 'galeri', name: 'admin-galeri', component: GaleriAdmin },
       ]
     }
   ]

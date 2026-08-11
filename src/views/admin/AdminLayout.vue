@@ -20,6 +20,7 @@
 
         <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 py-2 mt-3">Konten</p>
         <NavItem to="/admin/berita" icon="newspaper">Berita & Pengumuman</NavItem>
+        <NavItem to="/admin/galeri" icon="image">Galeri Foto</NavItem>
         <NavItem to="/admin/profil" icon="info">Profil Desa</NavItem>
         <NavItem to="/admin/statistik" icon="bar-chart">Statistik</NavItem>
 
